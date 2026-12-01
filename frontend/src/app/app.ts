@@ -2,9 +2,9 @@ import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TransacaoService } from './transacao.service';
-import { Chart, registerables } from 'chart.js'; // Importando o Chart.js
+import { Chart, registerables } from 'chart.js';
 
-Chart.register(...registerables); // Registrando os componentes do gráfico
+Chart.register(...registerables);
 
 @Component({
   selector: 'app-root',
@@ -23,7 +23,6 @@ export class App implements OnInit {
     categoria: ''
   };
 
-  // Referência para o canvas do HTML onde o gráfico vai ser desenhado
   @ViewChild('graficoCanvas') graficoCanvas!: ElementRef;
   meuGrafico: any;
 
@@ -37,7 +36,6 @@ export class App implements OnInit {
     this.transacaoService.listar().subscribe({
       next: (dados: any) => {
         this.transacoes = dados;
-        // Depois de carregar os dados, atualiza o gráfico
         setTimeout(() => this.atualizarGrafico(), 100); 
       },
       error: (erro: any) => console.error('Erro ao buscar', erro)
@@ -50,7 +48,7 @@ export class App implements OnInit {
         next: (resposta: any) => {
           this.transacoes.unshift(resposta);
           this.novaTransacao = { descricao: '', valor: null, tipo: 'despesa', categoria: '' };
-          this.atualizarGrafico(); // Atualiza o gráfico ao salvar
+          this.atualizarGrafico();
         },
         error: (erro) => alert('Erro ao salvar')
       });
@@ -62,7 +60,7 @@ export class App implements OnInit {
   deletar(id: string) {
     this.transacaoService.deletar(id).subscribe(() => {
       this.transacoes = this.transacoes.filter(t => t._id !== id);
-      this.atualizarGrafico(); // Atualiza o gráfico ao deletar
+      this.atualizarGrafico();
     });
   }
 
@@ -79,14 +77,11 @@ export class App implements OnInit {
     return saldo;
   }
 
-  // Função que desenha o gráfico
   atualizarGrafico() {
     if (!this.graficoCanvas) return;
 
-    // Agrupa os valores por Categoria (Despesas apenas)
     const despesas = this.transacoes.filter(t => t.tipo === 'despesa');
     
-    // Lógica para somar os valores por categoria
     const categorias: { [key: string]: number } = {};
     despesas.forEach(t => {
       if (categorias[t.categoria]) {
@@ -99,44 +94,43 @@ export class App implements OnInit {
     const labels = Object.keys(categorias);
     const data = Object.values(categorias);
 
-    // Se já existia um gráfico, destrói ele antes de criar um novo para não sobrepor
     if (this.meuGrafico) {
       this.meuGrafico.destroy();
     }
 
     this.meuGrafico = new Chart(this.graficoCanvas.nativeElement, {
-      type: 'doughnut', 
+      type: 'doughnut',
       data: {
         labels: labels,
         datasets: [{
           data: data,
           backgroundColor: [
-            '#f06292', // Rosa chiclete
-            '#f8bbd0', // Rosa bebê
-            '#ce93d8', // Lilás
-            '#f48fb1', // Rosa pastel
-            '#e1bee7', // Lilás bem clarinho
-            '#ec407a'  // Rosa escuro
+            '#f06292',
+            '#f8bbd0',
+            '#ce93d8',
+            '#f48fb1',
+            '#e1bee7',
+            '#ec407a'
           ],
-          // A MÁGICA ACONTECE AQUI:
-          borderWidth: 3,          // Cria um espaço entre as fatias
-          borderColor: '#ffffff',  // A cor desse espaço é branca (efeito de separação)
-          borderRadius: 10,        // Deixa as pontas das fatias arredondadas (super fofo!)
-          spacing: 5,              // Dá um espacinho extra entre as fatias
-          hoverOffset: 10          // Quando passa o mouse, a fatia "salta" um pouquinho
+        
+          borderWidth: 3,
+          borderColor: '#ffffff',
+          borderRadius: 10,
+          spacing: 5,
+          hoverOffset: 10
         }]
       },
       options: {
         responsive: true,
-        cutout: '60%', // Define a grossura da rosca (60% é um bom equilíbrio)
+        cutout: '60%',
         plugins: {
-          legend: { 
-            position: 'bottom', 
-            labels: { 
+          legend: {
+            position: 'bottom',
+            labels: {
               font: { family: 'Poppins', size: 12 },
-              color: '#c2185b', 
+              color: '#c2185b',
               usePointStyle: true,
-              pointStyle: 'circle', // A legenda fica com bolinhas redondas
+              pointStyle: 'circle',
               padding: 20
             } 
           }
