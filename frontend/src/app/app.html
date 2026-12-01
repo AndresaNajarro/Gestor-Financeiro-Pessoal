@@ -1,0 +1,69 @@
+<div class="container-principal">
+  
+  <!-- FORMULÁRIO -->
+  <div class="card-formulario">
+    <h3>Nova Transação</h3>
+    <form (ngSubmit)="salvar()">
+      <div class="campo">
+        <label>Descrição:</label>
+        <input type="text" [(ngModel)]="novaTransacao.descricao" name="descricao" required placeholder="Ex: Conta de Luz">
+      </div>
+      <div class="campo">
+        <label>Valor (R$):</label>
+        <input type="number" [(ngModel)]="novaTransacao.valor" name="valor" required placeholder="0.00">
+      </div>
+      <div class="campo">
+        <label>Tipo:</label>
+        <select [(ngModel)]="novaTransacao.tipo" name="tipo">
+          <option value="receita">Receita (Entrada)</option>
+          <option value="despesa">Despesa (Saída)</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Categoria:</label>
+        <input type="text" [(ngModel)]="novaTransacao.categoria" name="categoria" required placeholder="Ex: Alimentação, Lazer...">
+      </div>
+      <button type="submit" class="btn-cadastrar">♡ Cadastrar ♡</button>
+    </form>
+  </div>
+
+  <!-- TABELA -->
+  <div class="card-tabela">
+    <h2>Minhas Transações</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Descrição</th>
+          <th>Categoria</th>
+          <th>Data</th>
+          <th>Valor</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of transacoes; trackBy: trackById" 
+            [ngClass]="t.tipo === 'receita' ? 'linha-receita' : 'linha-despesa'">
+          <td>{{ t.descricao }}</td>
+          <td>{{ t.categoria }}</td>
+          <td>{{ t.data | date:'dd/MM/yyyy' }}</td>
+          <td>{{ t.valor | currency:'BRL' }}</td>
+          <td>
+            <button (click)="deletar(t._id)" class="btn-excluir">Excluir</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="painel-saldo" [ngClass]="calcularSaldo() >= 0 ? 'saldo-positivo' : 'saldo-negativo'">
+  <h3>Saldo Atual: {{ calcularSaldo() | currency:'BRL' }}</h3>
+</div>
+    <p *ngIf="transacoes.length === 0" class="aviso-vazio">♡ Nenhuma transação cadastrada. ♡</p>
+  </div>
+</div>
+
+  <!-- GRÁFICO BÔNUS -->
+  <div class="card-grafico">
+    <h3>Gastos por Categoria</h3>
+    <div class="grafico-wrapper">
+      <canvas #graficoCanvas></canvas>
+    </div>
+  </div>

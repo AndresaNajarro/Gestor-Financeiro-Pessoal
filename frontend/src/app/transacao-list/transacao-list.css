@@ -1,0 +1,8 @@
+.container { max-width: 800px; margin: 40px auto; font-family: Arial, sans-serif; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+th { background-color: #f4f4f4; }
+.receita td { color: #155724; background-color: #d4edda; }
+.despesa td { color: #721c24; background-color: #f8d7da; }
+.btn-deletar { background-color: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; }
+.btn-deletar:hover { background-color: #c82333; }

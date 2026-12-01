@@ -1,0 +1,30 @@
+<div class="form-container">
+  <h3>Nova Transação</h3>
+  
+  <form (ngSubmit)="salvar()">
+    <div class="campo">
+      <label>Descrição:</label>
+      <input type="text" [(ngModel)]="novaTransacao.descricao" name="descricao" required placeholder="Ex: Conta de Luz">
+    </div>
+
+    <div class="campo">
+      <label>Valor (R$):</label>
+      <input type="number" [(ngModel)]="novaTransacao.valor" name="valor" required placeholder="0.00" step="0.01">
+    </div>
+
+    <div class="campo">
+      <label>Tipo:</label>
+      <select [(ngModel)]="novaTransacao.tipo" name="tipo" required>
+        <option value="receita">Receita (Entrada)</option>
+        <option value="despesa">Despesa (Saída)</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Categoria:</label>
+      <input type="text" [(ngModel)]="novaTransacao.categoria" name="categoria" required placeholder="Ex: Alimentação, Lazer...">
+    </div>
+
+    <button type="submit" class="btn-salvar">Cadastrar</button>
+  </form>
+</div>

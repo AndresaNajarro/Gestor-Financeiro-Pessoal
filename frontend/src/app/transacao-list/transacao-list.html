@@ -1,0 +1,28 @@
+<div class="container">
+  <h2>Minhas Transações</h2>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>Descrição</th>
+        <th>Categoria</th>
+        <th>Data</th>
+        <th>Valor</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of transacoes" [ngClass]="{'receita': t.tipo === 'receita', 'despesa': t.tipo === 'despesa'}">
+        <td>{{ t.descricao }}</td>
+        <td>{{ t.categoria }}</td>
+        <td>{{ t.data | date:'dd/MM/yyyy' }}</td>
+        <td>{{ t.valor | currency:'BRL' }}</td>
+        <td>
+          <button (click)="deletar(t._id)" class="btn-deletar">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <p *ngIf="transacoes.length === 0">Nenhuma transação cadastrada.</p>
+</div>
