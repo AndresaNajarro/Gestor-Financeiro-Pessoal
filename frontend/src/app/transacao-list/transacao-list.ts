@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TransacaoService } from '../transacao.service'; 
+import { TransacaoService } from '../transacao.service';
 
 @Component({
   selector: 'app-transacao-list',
@@ -19,14 +19,14 @@ export class TransacaoList implements OnInit {
   }
 
   carregarTransacoes() {
-    console.log('Buscando transações...'); // Log para debug
+    console.log('Buscando transações...');
     this.transacaoService.listar().subscribe({
-      next: (dados: any) => { 
-        console.log('Dados recebidos do backend:', dados); // Log para ver o que chegou
+      next: (dados: any) => {
+        console.log('Dados recebidos do backend:', dados);
         this.transacoes = dados;
       },
-      error: (erro: any) => { 
-        console.error('Erro ao buscar transações:', erro); 
+      error: (erro: any) => {
+        console.error('Erro ao buscar transações:', erro);
         alert('Erro ao conectar com o servidor. Verifique se o backend está rodando.');
       }
     });
@@ -35,7 +35,7 @@ export class TransacaoList implements OnInit {
   deletar(id: string) {
     if(confirm('Tem certeza que deseja excluir esta transação?')) {
       this.transacaoService.deletar(id).subscribe(() => {
-        this.carregarTransacoes(); 
+        this.carregarTransacoes();
       });
     }
   }
